@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update the sitemap domain before production launch.
-Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://www.fantasialabel.com/sitemap.xml
