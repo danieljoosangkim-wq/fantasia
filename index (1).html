@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FANTASIA — 서울에 베이스를 둔 글로벌 클래식 음악 레이블. A global classical music label based in Seoul, founded by pianist Joosang Kim.">
+<link rel="canonical" href="https://www.fantasialabel.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FANTASIA">
+<meta property="og:title" content="FANTASIA — Global Classical Music Label based in Seoul">
+<meta property="og:description" content="서울에 베이스를 둔 글로벌 클래식 음악 레이블. Recorded in Seoul, released worldwide — digitally and physically.">
+<meta property="og:url" content="https://www.fantasialabel.com/">
+<meta property="og:image" content="https://www.fantasialabel.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>FANTASIA — Global Classical Music Label based in Seoul</title>
+<style>
+  :root{--bg:#101010;--panel:#1a1a18;--gold:#c9a86a;--cream:#ece5d8;--gray:#9a958c;--line:#2c2a26}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--cream);font-family:"Noto Sans KR",sans-serif}
+  .serif{font-family:Georgia,"Noto Serif KR",serif}
+  header{display:flex;justify-content:space-between;align-items:center;padding:28px 56px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(16,16,16,.92)}
+  header img{height:44px;filter:invert(1);mix-blend-mode:screen}
+  nav a{color:var(--cream);text-decoration:none;margin-left:36px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+  nav a:hover{color:var(--gold)}
+  .lang{margin-left:36px;font-size:13px;letter-spacing:.1em}
+  .lang button{background:none;border:none;color:var(--gray);cursor:pointer;font-size:13px;padding:4px 2px}
+  .lang button.active{color:var(--gold)}
+  .hero{padding:110px 56px 90px;text-align:center}
+  .hero img{width:min(520px,80vw);filter:invert(1);mix-blend-mode:screen}
+  .hero p{margin-top:36px;font-size:20px;color:var(--gray);letter-spacing:.06em;line-height:1.8}
+  .hero p b{color:var(--cream);font-weight:500}
+  section{padding:70px 56px;border-top:1px solid var(--line)}
+  h2{font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:40px;font-weight:500}
+  .focus{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .focus img{width:100%;aspect-ratio:1;object-fit:cover}
+  .focus h3{font-size:44px;font-weight:400;line-height:1.25;margin-bottom:18px}
+  .focus .artist{font-size:18px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+  .focus p{color:var(--gray);line-height:1.9;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .card h4{margin-top:16px;font-size:17px;font-weight:500}
+  .card span{color:var(--gray);font-size:14px}
+  .card .date{color:var(--gold);font-size:12px;letter-spacing:.15em;margin-top:14px}
+  .card .links{margin-top:10px;font-size:13px}
+  .card .links a{color:var(--gold);text-decoration:none;margin-right:14px}
+  .card .links a:hover{text-decoration:underline}
+  .artists{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .artist-card{background:var(--panel);padding:0 0 28px;overflow:hidden}
+  .artist-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block;filter:saturate(.92)}
+  .artist-card .meta{padding:22px 28px 0}
+  .artist-card .no-photo{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#26241f 0,#171713 70%);border-bottom:1px solid var(--line)}
+  .artist-card .no-photo em{font-family:Georgia,serif;font-style:normal;font-size:84px;color:var(--gold);opacity:.55}
+  .artist-card h4{font-size:26px;font-weight:400;margin-top:8px}
+  .artist-card span{color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+  .spatial{text-align:center;padding:100px 56px}
+  .spatial h3{font-size:40px;font-weight:400;line-height:1.4}
+  .spatial p{color:var(--gray);margin-top:24px;line-height:1.9}
+  .spatial-viz{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+  .spatial-viz figure{width:min(340px,80vw)}
+  .spatial-viz svg{width:100%;height:auto}
+  .spatial-viz figcaption{margin-top:18px;color:var(--cream);font-size:15px;letter-spacing:.04em}
+  .spatial-legend{font-size:13px;letter-spacing:.08em}
+  .about{max-width:820px}
+  .about h3{font-size:36px;font-weight:400;line-height:1.4;margin-bottom:28px}
+  .about p{color:var(--gray);line-height:2;font-size:17px;margin-bottom:20px}
+  .about p b{color:var(--cream);font-weight:500}
+  .news div{display:flex;gap:40px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .news time{color:var(--gold);font-size:14px;min-width:110px}
+  footer{padding:70px 56px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--gray);font-size:14px;line-height:2}
+  footer img{height:34px;filter:invert(1);mix-blend-mode:screen}
+  footer a{color:var(--gray);text-decoration:none}
+  @media(max-width:800px){.focus,.grid,.artists{grid-template-columns:1fr 1fr}header,section,.hero,footer{padding-left:24px;padding-right:24px}nav a{display:none}header img{height:30px}.lang{margin-left:12px}footer{flex-direction:column;gap:24px}}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .badge{border:1px solid var(--gold);color:var(--gold);border-radius:3px;padding:5px 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+  .badge em{font-style:normal;opacity:.75;margin-left:6px;letter-spacing:.04em}
+  .badge.atmos{background:var(--gold);color:#101010;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/fantasia-wordmark-trim.png" alt="FANTASIA">
+  <nav>
+    <a href="#artists" data-ko="아티스트" data-en="Artists">아티스트</a>
+    <a href="#recordings" data-ko="음반" data-en="Recordings">음반</a>
+    <a href="#concerts" data-ko="공연" data-en="Concerts">공연</a>
+    <a href="#spatial" data-ko="공간음향" data-en="Spatial Audio">공간음향</a>
+    <a href="#about" data-ko="소개" data-en="About">소개</a>
+    <a href="#partners" data-ko="협업" data-en="Partners">협업</a>
+    <span class="lang"><button id="btn-ko" class="active" onclick="setLang('ko')">한글</button> | <button id="btn-en" onclick="setLang('en')">EN</button></span>
+  </nav>
+</header>
+
+<div class="hero">
+  <img src="assets/fantasia-wordmark-trim.png" alt="FANTASIA">
+  <p data-ko="서울에 베이스를 둔 글로벌 클래식 음악 레이블" data-en="A global classical music label based in Seoul.">서울에 베이스를 둔 글로벌 클래식 음악 레이블</p>
+<p style="font-size:16px;margin-top:14px" data-ko="서울에서 녹음해, 전 세계 플랫폼과 음반으로." data-en="Recorded in Seoul, released worldwide — on streaming platforms and as physical albums.">서울에서 녹음해, 전 세계 플랫폼과 음반으로.</p>
+</div>
+
+<section>
+  <h2 data-ko="주목할 음반" data-en="Album in Focus">주목할 음반</h2>
+  <div class="focus">
+    <img src="assets/covers-web/tros-live-in-concert.jpg" alt="Live in Concert">
+    <div>
+      <div class="artist" data-ko="트로스앙상블" data-en="TROS Ensemble">트로스앙상블</div>
+      <h3 class="serif">Live in Concert</h3>
+      <p data-ko="공연장의 공기를 그대로. 트롬본 앙상블의 실황을 공간음향과 스테레오로 동시에 제작해 발매했습니다. 무대 위의 숨소리까지, 기록으로 남는 연주." data-en="The air of the concert hall, as it was. A trombone ensemble's live performance, produced and released in spatial audio and stereo at the same time — every breath on stage, preserved as a recording.">공연장의 공기를 그대로. 트롬본 앙상블의 실황을 공간음향과 스테레오로 동시에 제작해 발매했습니다. 무대 위의 숨소리까지, 기록으로 남는 연주.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recordings">
+  <h2 data-ko="음반" data-en="Recordings">음반</h2>
+  <div class="grid">
+<div class="card"><img src="assets/covers-web/mozart-four-hands.jpg" alt="Mozart: Piano Sonatas for Four Hands"><div class="date">2026.11.01</div><h4>Mozart: Piano Sonatas for Four Hands</h4><span data-ko="김주상 · 한규호 — 피아노 듀오" data-en="Joosang Kim · Kyuho Han — Piano Duo">김주상 · 한규호 — 피아노 듀오</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/mozart-piano-sonatas-for-four-hands/6829358525" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=15102327" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_lKG5aVk-MxDUHP-ISQEDGnSofbvfCC-LU" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/tros-live-in-concert.jpg" alt="Live in Concert"><div class="date">2026.06.01</div><h4>Live in Concert</h4><span data-ko="트로스앙상블" data-en="TROS Ensemble">트로스앙상블</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/live-in-concert/6773598303" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13695981" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kc1mxHHYLsQ5WVpHLuUtXS9hsrCCdQrXc" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/choi-resonance.jpg" alt="Resonance"><div class="date">2026.03.23</div><h4>Resonance</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/resonance-keyboard-works-by-domenico-scarlatti-franz/1884257442" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12937642" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_k1epAqijG_Fkaf0QzrSbIR7mVRBHlwiXE" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/kim-live-at-keumho.jpg" alt="Live at Keumho Art Hall in Gwangju"><div class="date">2026.02.27</div><h4>Live at Keumho Art Hall in Gwangju</h4><span data-ko="김주상" data-en="Joosang Kim">김주상</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/clementi-beethoven-others-piano-works-live-at-keumho/6786738419" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12888542" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_l5L91RfKzKC8jg6ZX8zabzpiGk1Zfj_J4" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/yoon-melanger.jpg" alt="Mélanger"><div class="date">2026.02.23</div><h4>Mélanger</h4><span data-ko="윤주승" data-en="Juseung Yoon">윤주승</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/m%C3%A9langer/6786696128" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12875378" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_m35aoLKs8xgrOqydRcsVoSVvUJXWkbjv0" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/choi-liszt-live.jpg" alt="A Virtuoso on the Keyboard, Liszt (Live)"><div class="date">2026.02.04</div><h4>A Virtuoso on the Keyboard, Liszt (Live)</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/a-virtuoso-on-the-keyboard-liszt-live/6786691730" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13169548" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kKP8Q5XhskeGZXRdXJinGSW-vamQ4lriA" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/han-beethoven-sonatas.jpg" alt="Beethoven: Selected Piano Sonatas"><div class="date">2026.01.26</div><h4>Beethoven: Selected Piano Sonatas</h4><span data-ko="한규호" data-en="Kyuho Han">한규호</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/beethoven-selected-piano-sonatas/6786680751" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13162220" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_nqjJn5tbipYDTIZIUvdiHFSuTQpeY3EMA" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/han-clara-robert.jpg" alt="Clara &amp; Robert"><div class="date">2025.11.10</div><h4>Clara &amp; Robert</h4><span data-ko="한규호" data-en="Kyuho Han">한규호</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/clara-robert/6786662622" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12243499" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_m8J8VTmA5UuF0z72OKtOp7YEnzkzIABRM" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/ko-trombone-recital-live.jpg" alt="Trombone Recital Live"><div class="date">2025.11.03</div><h4>Trombone Recital Live</h4><span data-ko="고재현" data-en="Jaehyun Ko">고재현</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/trombone-recital-live/6786622484" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12186934" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kC8iCavMDpfNm9Ccxq-5ddrCHdv1Wbp_4" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/park-moderne-oboenmusik.jpg" alt="Moderne Oboenmusik"><div class="date">2025.09.30</div><h4>Moderne Oboenmusik</h4><span data-ko="박수진 · 김주상" data-en="Sujin Park · Joosang Kim">박수진 · 김주상</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/moderne-oboenmusik/6786744486" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12113608" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kxcc7ti_j2RHTAR612QDr1OF0DMo_I9FY" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/choi-piano-recital-live.jpg" alt="Piano Recital Live"><div class="date">2025.07.15</div><h4>Piano Recital Live</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/piano-recital-live/1825810506" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=11890497" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_mgJ1lVqoP0t34uyWODt_zdrevMUG6hoNU" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/lee-mozart-chopin.jpg" alt="Mozart &amp; Chopin"><div class="date">2025.07.10</div><h4>Mozart &amp; Chopin</h4><span data-ko="이태이" data-en="Taelee Lee">이태이</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/mozart-chopin-single/1823823059" target="_blank" rel="noopener">Apple Music</a><a href="https://open.spotify.com/album/0oD5NRtTgskv2AuOjjYIxU" target="_blank" rel="noopener">Spotify</a><a href="https://www.melon.com/album/detail.htm?albumId=11879474" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kb4sQZVMGxZkz5PnL5QiarDdBcTIFavHg" target="_blank" rel="noopener">YouTube Music</a></div></div>
+  </div>
+</section>
+
+<section id="artists">
+  <h2 data-ko="아티스트" data-en="Artists">아티스트</h2>
+  <div class="artists">
+<div class="artist-card"><img src="assets/artists-web/han-kyuho.jpg" alt="한규호"><div class="meta"><span data-ko="피아노" data-en="Piano">피아노</span><h4 class="serif" data-ko="한규호" data-en="Kyuho Han">한규호</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/park-soojin.jpg" alt="박수진"><div class="meta"><span data-ko="오보에" data-en="Oboe">오보에</span><h4 class="serif" data-ko="박수진" data-en="Sujin Park">박수진</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/yoon-juseung.jpg" alt="윤주승"><div class="meta"><span data-ko="색소폰" data-en="Saxophone">색소폰</span><h4 class="serif" data-ko="윤주승" data-en="Juseung Yoon">윤주승</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/ko-jaehyun.jpg" alt="고재현"><div class="meta"><span data-ko="트롬본" data-en="Trombone">트롬본</span><h4 class="serif" data-ko="고재현" data-en="Jaehyun Ko">고재현</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/tros-ensemble.jpg" alt="트로스앙상블"><div class="meta"><span data-ko="앙상블" data-en="Ensemble">앙상블</span><h4 class="serif" data-ko="트로스앙상블" data-en="TROS Ensemble">트로스앙상블</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/choi-eunyoung.jpg" alt="최은영"><div class="meta"><span data-ko="피아노" data-en="Piano">피아노</span><h4 class="serif" data-ko="최은영" data-en="Eunyoung Choi">최은영</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/lee-taelee.jpg" alt="이태이"><div class="meta"><span data-ko="피아노" data-en="Piano">피아노</span><h4 class="serif" data-ko="이태이" data-en="Taelee Lee">이태이</h4></div></div>
+<div class="artist-card"><img src="assets/artists-web/kim-joosang.jpg" alt="김주상"><div class="meta"><span data-ko="피아노 · 설립자" data-en="Piano · Founder">피아노 · 설립자</span><h4 class="serif" data-ko="김주상" data-en="Joosang Kim">김주상</h4></div></div>
+  </div>
+</section>
+
+<section id="concerts">
+  <h2 data-ko="공연" data-en="Concerts">공연</h2>
+  <div class="about" style="margin-bottom:40px">
+    <h3 class="serif" data-ko="음반을 만드는 레이블이, 무대도 만듭니다." data-en="A label that makes recordings — and stages.">음반을 만드는 레이블이, 무대도 만듭니다.</h3>
+    <p data-ko="판타지아는 아티스트의 무대를 직접 기획합니다. 공연장에서 울린 연주는 실황 음반으로 기록되고, 서울에서 녹음된 음반은 디지털과 피지컬로 전 세계 청중에게 닿습니다." data-en="FANTASIA presents its artists on stage. Performances are preserved as live recordings, and albums made in Seoul reach listeners worldwide, digitally and physically.">판타지아는 아티스트의 무대를 직접 기획합니다. 공연장에서 울린 연주는 실황 음반으로 기록되고, 서울에서 녹음된 음반은 디지털과 피지컬로 전 세계 청중에게 닿습니다.</p>
+  </div>
+  <div class="news">
+    <div><time>2026.08</time><p data-ko="김주상 &amp; 한규호 듀오 피아노 리사이틀 〈두 명의 피아니스트가 연주하는 모차르트〉" data-en="Joosang Kim &amp; Kyuho Han — Duo Piano Recital: Mozart for Four Hands">김주상 &amp; 한규호 듀오 피아노 리사이틀 〈두 명의 피아니스트가 연주하는 모차르트〉</p></div>
+    <div><time>2026.01.15</time><p data-ko="김주상 피아노 리사이틀 〈주상이는 연주가 하고 싶어서〉" data-en="Joosang Kim Piano Recital">김주상 피아노 리사이틀 〈주상이는 연주가 하고 싶어서〉</p></div>
+    <div><time>2025.12.06</time><p data-ko="트로스앙상블 초청 연주회" data-en="TROS Ensemble">트로스앙상블 초청 연주회</p></div>
+    <div><time>2025.09.28</time><p data-ko="윤주승 색소폰 독주회 〈Mélanger〉" data-en="Juseung Yoon Saxophone Recital ‘Mélanger’">윤주승 색소폰 독주회 〈Mélanger〉</p></div>
+    <div><time>2025.09.20</time><p data-ko="고재현 트롬본 독주회" data-en="Jaehyun Ko Trombone Recital">고재현 트롬본 독주회</p></div>
+    <div><time>2025.05.30</time><p data-ko="권새롬 콘트라베이스 독주회 〈헌정〉" data-en="Saerom Kwon Double Bass Recital ‘Dedication’">권새롬 콘트라베이스 독주회 〈헌정〉</p></div>
+    <div><time>2025.05.13</time><p data-ko="최은영 피아노 리사이틀" data-en="Eunyoung Choi Piano Recital">최은영 피아노 리사이틀</p></div>
+    <div><time>2025.04.10</time><p data-ko="김주상 피아노 리사이틀 〈Eternal Melody〉" data-en="Joosang Kim Piano Recital ‘Eternal Melody’">김주상 피아노 리사이틀 〈Eternal Melody〉</p></div>
+    <div><time>2024.09.20</time><p data-ko="김주상 피아노 리사이틀" data-en="Joosang Kim Piano Recital">김주상 피아노 리사이틀</p></div>
+    <div><time>2024.09.03</time><p data-ko="김주상 피아노 리사이틀" data-en="Joosang Kim Piano Recital">김주상 피아노 리사이틀</p></div>
+  </div>
+</section>
+
+<section class="spatial" id="spatial">
+  <h2 data-ko="공간음향" data-en="Spatial Audio">공간음향</h2>
+  <h3 class="serif" data-ko="하나의 연주, 두 가지 공간. 모든 음원을 공간음향과 스테레오로 동시에 제작하고 발매합니다." data-en="One performance, two spaces. Every recording is produced and released in spatial audio and stereo at the same time.">하나의 연주, 두 가지 공간. 모든 음원을 공간음향과 스테레오로 동시에 제작하고 발매합니다.</h3>
+  <p data-ko="공연장의 울림을 집으로. 판타지아의 모든 레코딩은 처음부터 두 개의 공간을 위해 만들어집니다." data-en="The resonance of the hall, brought home. Every FANTASIA recording is made for two spaces from the very beginning.">공연장의 울림을 집으로. 판타지아의 모든 레코딩은 처음부터 두 개의 공간을 위해 만들어집니다.</p>
+<div class="spatial-viz">
+<figure><svg viewBox="0 0 320 320" role="img" aria-label="Stereo"><circle cx="160" cy="160" r="120" fill="none" stroke="#2c2a26"/><circle cx="160" cy="160" r="82" fill="none" stroke="#2c2a26" stroke-dasharray="3 6"/><circle cx="90" cy="70" r="7" fill="#c9a86a" stroke="none"/><circle cx="230" cy="70" r="7" fill="#c9a86a" stroke="none"/><circle cx="160" cy="160" r="8" fill="#ece5d8"/></svg><figcaption data-ko="스테레오 — 전방 2채널" data-en="Stereo — two front channels">스테레오 — 전방 2채널</figcaption></figure>
+<figure><svg viewBox="0 0 320 320" role="img" aria-label="Spatial audio"><circle cx="160" cy="160" r="120" fill="none" stroke="#c9a86a" opacity=".45"/><circle cx="160" cy="160" r="92" fill="none" stroke="#2c2a26"/><circle cx="160" cy="160" r="62" fill="none" stroke="#2c2a26" stroke-dasharray="3 6"/><circle cx="280" cy="160" r="7" fill="#c9a86a" stroke="none"/><circle cx="244" cy="244" r="7" fill="#c9a86a" stroke="none"/><circle cx="160" cy="280" r="7" fill="#c9a86a" stroke="none"/><circle cx="76" cy="244" r="7" fill="#c9a86a" stroke="none"/><circle cx="40" cy="160" r="7" fill="#c9a86a" stroke="none"/><circle cx="76" cy="76" r="7" fill="#c9a86a" stroke="none"/><circle cx="160" cy="40" r="7" fill="#c9a86a" stroke="none"/><circle cx="244" cy="76" r="7" fill="#c9a86a" stroke="none"/><circle cx="203" cy="203" r="6" fill="none" stroke="#c9a86a"/><circle cx="117" cy="203" r="6" fill="none" stroke="#c9a86a"/><circle cx="117" cy="117" r="6" fill="none" stroke="#c9a86a"/><circle cx="203" cy="117" r="6" fill="none" stroke="#c9a86a"/><circle cx="160" cy="160" r="8" fill="#ece5d8"/></svg><figcaption data-ko="공간음향 — 서라운드 + 높이 채널" data-en="Spatial audio — surround + height channels">공간음향 — 서라운드 + 높이 채널</figcaption></figure>
+</div>
+<p class="spatial-legend" data-ko="● 스피커 &nbsp;○ 높이 채널 &nbsp;● 청취자" data-en="● Speaker &nbsp;○ Height channel &nbsp;● Listener">● 스피커 &nbsp;○ 높이 채널 &nbsp;● 청취자</p>
+</section>
+
+<section id="about">
+  <h2 data-ko="소개" data-en="About">소개</h2>
+  <div class="about">
+    <h3 class="serif" data-ko="서울에서 시작해, 세계의 무대로." data-en="From Seoul, to stages around the world.">서울에서 시작해, 세계의 무대로.</h3>
+    <p data-ko="판타지아는 서울에 베이스를 둔 글로벌 클래식 음악 레이블입니다. 공연의 기록이 음반이 되고, 그 음반이 다시 다음 무대를 여는 흐름을 만듭니다." data-en="FANTASIA is a global classical music label based in Seoul. We turn the record of a performance into an album — and that album opens the next stage.">판타지아는 서울에 베이스를 둔 글로벌 클래식 음악 레이블입니다. 공연의 기록이 음반이 되고, 그 음반이 다시 다음 무대를 여는 흐름을 만듭니다.</p>
+    <p data-ko="판타지아는 피아니스트 김주상이 만들었습니다. 무대에 서는 아티스트이자 레이블의 설립자로서, 연주자가 가장 잘 아는 자리에서 음반을 제작합니다. 모든 음원은 공간음향과 스테레오로 동시에 제작·발매되며, 아티스트의 연주가 국경을 넘어 청중에게 닿을 수 있도록 합니다." data-en="FANTASIA was founded by pianist Joosang Kim. As both a performing artist and the label's founder, he produces recordings from the place a performer knows best. Every release is made in spatial audio and stereo at the same time, so that an artist's playing can reach listeners across borders.">판타지아는 피아니스트 김주상이 만들었습니다. 무대에 서는 아티스트이자 레이블의 설립자로서, 연주자가 가장 잘 아는 자리에서 음반을 제작합니다. 모든 음원은 공간음향과 스테레오로 동시에 제작·발매되며, 아티스트의 연주가 국경을 넘어 청중에게 닿을 수 있도록 합니다.</p>
+  </div>
+</section>
+
+<section id="partners">
+  <h2 data-ko="협업" data-en="Partners">협업</h2>
+  <div class="about">
+    <h3 class="serif" data-ko="다른 아티스트의 음악도, 함께 만듭니다." data-en="We also make music with other artists.">다른 아티스트의 음악도, 함께 만듭니다.</h3>
+    <p data-ko="판타지아는 자체 카탈로그만이 아니라, 외부 아티스트와 파트너사의 음원과 음반도 제작합니다. 녹음부터 제작, 그리고 전 세계 발매까지 — 디지털 플랫폼과 피지컬 음반 모두로, 음악이 닿아야 할 곳으로 보냅니다." data-en="Beyond our own catalog, FANTASIA produces recordings and albums for other artists and partner labels. From recording and production to release around the world — on digital platforms and as physical albums alike, we send music where it needs to be heard.">판타지아는 자체 카탈로그만이 아니라, 외부 아티스트와 파트너사의 음원과 음반도 제작합니다. 녹음부터 제작, 그리고 전 세계 발매까지 — 디지털 플랫폼과 피지컬 음반 모두로, 음악이 닿아야 할 곳으로 보냅니다.</p>
+    <p data-ko="함께 음반을 만들고 싶은 아티스트와 파트너는 언제든 연락해 주세요." data-en="Artists and partners who would like to make a record with us are warmly invited to get in touch.">함께 음반을 만들고 싶은 아티스트와 파트너는 언제든 연락해 주세요.</p>
+    <p><a href="mailto:aofantasiaofficial@gmail.com" style="color:var(--gold);text-decoration:none">aofantasiaofficial@gmail.com</a></p>
+  </div>
+</section>
+
+
+<footer>
+  <div><img src="assets/fantasia-wordmark-trim.png" alt="FANTASIA"><br><span data-ko="아트코리아랩 7층 C, 서울" data-en="Art Korea Lab 7F C, Seoul">아트코리아랩 7층 C, 서울</span></div>
+  <div><a href="https://www.instagram.com/fantasia_label/" target="_blank" rel="noopener">Instagram · @fantasia_label</a><br><a href="mailto:aofantasiaofficial@gmail.com">aofantasiaofficial@gmail.com</a><br>© 2026 FANTASIA</div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-ko]').forEach(function(el){ el.textContent = el.dataset[lang]; });
+  document.getElementById('btn-ko').classList.toggle('active', lang==='ko');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  try{ localStorage.setItem('fantasia-lang', lang); }catch(e){}
+}
+(function(){
+  var saved=null;
+  try{ saved=localStorage.getItem('fantasia-lang'); }catch(e){}
+  var lang = saved || ((navigator.language||'ko').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en');
+  if(lang==='en') setLang('en');
+})();
+</script>
+</body>
+</html>
