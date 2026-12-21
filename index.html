@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  if(q.get("pc")==="1") return;
+  var narrow = window.matchMedia("(max-width: 768px)").matches;
+  var mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if(narrow || mobileUA){
+    location.replace("mobile.html" + location.search + location.hash);
+  }
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="FANTASIA — 서울에 베이스를 둔 글로벌 클래식 음악 레이블. A global classical music label based in Seoul, founded by pianist Joosang Kim.">
@@ -71,10 +82,57 @@
   footer img{height:34px;filter:invert(1);mix-blend-mode:screen}
   footer a{color:var(--gray);text-decoration:none}
   @media(max-width:800px){.focus,.grid,.artists{grid-template-columns:1fr 1fr}header,section,.hero,footer{padding-left:24px;padding-right:24px}nav a{display:none}header img{height:30px}.lang{margin-left:12px}footer{flex-direction:column;gap:24px}}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
-  .badge{border:1px solid var(--gold);color:var(--gold);border-radius:3px;padding:5px 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+  .badge{border:1px solid var(--gold);color:var(--gold);border-radius:3px;padding:3px 7px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
   .badge em{font-style:normal;opacity:.75;margin-left:6px;letter-spacing:.04em}
   .badge.atmos{background:var(--gold);color:#101010;font-weight:600}
+
+  /* Mobile readability (<=640px) */
+  @media(max-width:640px){
+    :root{--gray:#c9c3b8}
+    body{font-size:16px;line-height:1.65}
+    header{flex-wrap:wrap;padding:14px 20px 10px;row-gap:6px}
+    header img{height:32px}
+    nav{display:flex;align-items:center;order:2;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+    nav::-webkit-scrollbar{display:none}
+    nav a{display:inline-flex;align-items:center;min-height:40px;margin-left:0;padding:0 11px;font-size:14px;letter-spacing:.08em;white-space:nowrap}
+    nav a:first-child{padding-left:0}
+    .lang{margin-left:auto;font-size:14px;white-space:nowrap}
+    .lang button{min-height:40px;padding:8px 7px;font-size:14px}
+    .hero{padding:64px 20px 56px}
+    .hero p{margin-top:28px;font-size:18px;line-height:1.7;letter-spacing:.02em}
+    section{padding:48px 20px}
+    h2{font-size:14px;letter-spacing:.24em;margin-bottom:28px}
+    .focus{grid-template-columns:1fr;gap:28px}
+    .focus h3{font-size:32px;line-height:1.35}
+    .focus .artist{font-size:16px;margin-bottom:16px}
+    .focus p{font-size:16px;line-height:1.75}
+    .grid{grid-template-columns:1fr 1fr;gap:32px 16px}
+    .card h4{font-size:17px;line-height:1.45;margin-top:12px}
+    .card span{font-size:15px;line-height:1.55}
+    .card .date{font-size:13px;margin-top:12px}
+    .card .links{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font-size:15px}
+    .card .links a{display:inline-flex;align-items:center;min-height:40px;margin-right:0}
+    .artists{grid-template-columns:1fr 1fr;gap:16px}
+    .artist-card{padding-bottom:20px}
+    .artist-card .meta{padding:16px 16px 0}
+    .artist-card h4{font-size:22px;line-height:1.35}
+    .artist-card span{font-size:13px;letter-spacing:.14em}
+    .news div{flex-direction:column;gap:5px;padding:18px 0}
+    .news time{font-size:15px;min-width:0;letter-spacing:.04em}
+    .news p{font-size:16px;line-height:1.6}
+    .spatial{padding:56px 20px}
+    .spatial h3{font-size:28px;line-height:1.55}
+    .spatial p{font-size:16px;line-height:1.75}
+    .spatial-viz{gap:36px;margin-top:40px}
+    .spatial-viz figcaption{font-size:16px;line-height:1.6}
+    .spatial-legend{font-size:14px}
+    .about h3{font-size:28px;line-height:1.5;margin-bottom:20px}
+    .about p{font-size:16px;line-height:1.8;margin-bottom:16px}
+    .about a{display:inline-flex;align-items:center;min-height:40px;word-break:break-all}
+    footer{padding:48px 20px;font-size:15px;line-height:1.8}
+    footer a{display:inline-flex;align-items:center;min-height:40px}
+  }
 </style>
 </head>
 <body>
@@ -112,18 +170,18 @@
 <section id="recordings">
   <h2 data-ko="음반" data-en="Recordings">음반</h2>
   <div class="grid">
-<div class="card"><img src="assets/covers-web/mozart-four-hands.jpg" alt="Mozart: Piano Sonatas for Four Hands"><div class="date">2026.11.01</div><h4>Mozart: Piano Sonatas for Four Hands</h4><span data-ko="김주상 · 한규호 — 피아노 듀오" data-en="Joosang Kim · Kyuho Han — Piano Duo">김주상 · 한규호 — 피아노 듀오</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/mozart-piano-sonatas-for-four-hands/6829358525" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=15102327" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_lKG5aVk-MxDUHP-ISQEDGnSofbvfCC-LU" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/tros-live-in-concert.jpg" alt="Live in Concert"><div class="date">2026.06.01</div><h4>Live in Concert</h4><span data-ko="트로스앙상블" data-en="TROS Ensemble">트로스앙상블</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/live-in-concert/6773598303" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13695981" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kc1mxHHYLsQ5WVpHLuUtXS9hsrCCdQrXc" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/choi-resonance.jpg" alt="Resonance"><div class="date">2026.03.23</div><h4>Resonance</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/resonance-keyboard-works-by-domenico-scarlatti-franz/1884257442" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12937642" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_k1epAqijG_Fkaf0QzrSbIR7mVRBHlwiXE" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/kim-live-at-keumho.jpg" alt="Live at Keumho Art Hall in Gwangju"><div class="date">2026.02.27</div><h4>Live at Keumho Art Hall in Gwangju</h4><span data-ko="김주상" data-en="Joosang Kim">김주상</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/clementi-beethoven-others-piano-works-live-at-keumho/6786738419" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12888542" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_l5L91RfKzKC8jg6ZX8zabzpiGk1Zfj_J4" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/yoon-melanger.jpg" alt="Mélanger"><div class="date">2026.02.23</div><h4>Mélanger</h4><span data-ko="윤주승" data-en="Juseung Yoon">윤주승</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/m%C3%A9langer/6786696128" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12875378" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_m35aoLKs8xgrOqydRcsVoSVvUJXWkbjv0" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/choi-liszt-live.jpg" alt="A Virtuoso on the Keyboard, Liszt (Live)"><div class="date">2026.02.04</div><h4>A Virtuoso on the Keyboard, Liszt (Live)</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/a-virtuoso-on-the-keyboard-liszt-live/6786691730" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13169548" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kKP8Q5XhskeGZXRdXJinGSW-vamQ4lriA" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/han-beethoven-sonatas.jpg" alt="Beethoven: Selected Piano Sonatas"><div class="date">2026.01.26</div><h4>Beethoven: Selected Piano Sonatas</h4><span data-ko="한규호" data-en="Kyuho Han">한규호</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/beethoven-selected-piano-sonatas/6786680751" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13162220" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_nqjJn5tbipYDTIZIUvdiHFSuTQpeY3EMA" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/han-clara-robert.jpg" alt="Clara &amp; Robert"><div class="date">2025.11.10</div><h4>Clara &amp; Robert</h4><span data-ko="한규호" data-en="Kyuho Han">한규호</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/clara-robert/6786662622" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12243499" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_m8J8VTmA5UuF0z72OKtOp7YEnzkzIABRM" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/ko-trombone-recital-live.jpg" alt="Trombone Recital Live"><div class="date">2025.11.03</div><h4>Trombone Recital Live</h4><span data-ko="고재현" data-en="Jaehyun Ko">고재현</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/trombone-recital-live/6786622484" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12186934" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kC8iCavMDpfNm9Ccxq-5ddrCHdv1Wbp_4" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/park-moderne-oboenmusik.jpg" alt="Moderne Oboenmusik"><div class="date">2025.09.30</div><h4>Moderne Oboenmusik</h4><span data-ko="박수진 · 김주상" data-en="Sujin Park · Joosang Kim">박수진 · 김주상</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/moderne-oboenmusik/6786744486" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12113608" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kxcc7ti_j2RHTAR612QDr1OF0DMo_I9FY" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/choi-piano-recital-live.jpg" alt="Piano Recital Live"><div class="date">2025.07.15</div><h4>Piano Recital Live</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/piano-recital-live/1825810506" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=11890497" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_mgJ1lVqoP0t34uyWODt_zdrevMUG6hoNU" target="_blank" rel="noopener">YouTube Music</a></div></div>
-<div class="card"><img src="assets/covers-web/lee-mozart-chopin.jpg" alt="Mozart &amp; Chopin"><div class="date">2025.07.10</div><h4>Mozart &amp; Chopin</h4><span data-ko="이태이" data-en="Taelee Lee">이태이</span><div class="badges"><span class="badge hires">Hi-Res Audio<em>24-bit / 192 kHz</em></span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/mozart-chopin-single/1823823059" target="_blank" rel="noopener">Apple Music</a><a href="https://open.spotify.com/album/0oD5NRtTgskv2AuOjjYIxU" target="_blank" rel="noopener">Spotify</a><a href="https://www.melon.com/album/detail.htm?albumId=11879474" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kb4sQZVMGxZkz5PnL5QiarDdBcTIFavHg" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/mozart-four-hands.jpg" alt="Mozart: Piano Sonatas for Four Hands"><div class="date">2026.11.01</div><h4>Mozart: Piano Sonatas for Four Hands</h4><span data-ko="김주상 · 한규호 — 피아노 듀오" data-en="Joosang Kim · Kyuho Han — Piano Duo">김주상 · 한규호 — 피아노 듀오</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/mozart-piano-sonatas-for-four-hands/6829358525" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=15102327" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_lKG5aVk-MxDUHP-ISQEDGnSofbvfCC-LU" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/tros-live-in-concert.jpg" alt="Live in Concert"><div class="date">2026.06.01</div><h4>Live in Concert</h4><span data-ko="트로스앙상블" data-en="TROS Ensemble">트로스앙상블</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/live-in-concert/6773598303" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13695981" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kc1mxHHYLsQ5WVpHLuUtXS9hsrCCdQrXc" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/choi-resonance.jpg" alt="Resonance"><div class="date">2026.03.23</div><h4>Resonance</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/resonance-keyboard-works-by-domenico-scarlatti-franz/1884257442" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12937642" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_k1epAqijG_Fkaf0QzrSbIR7mVRBHlwiXE" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/kim-live-at-keumho.jpg" alt="Live at Keumho Art Hall in Gwangju"><div class="date">2026.02.27</div><h4>Live at Keumho Art Hall in Gwangju</h4><span data-ko="김주상" data-en="Joosang Kim">김주상</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/clementi-beethoven-others-piano-works-live-at-keumho/6786738419" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12888542" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_l5L91RfKzKC8jg6ZX8zabzpiGk1Zfj_J4" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/yoon-melanger.jpg" alt="Mélanger"><div class="date">2026.02.23</div><h4>Mélanger</h4><span data-ko="윤주승" data-en="Juseung Yoon">윤주승</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/m%C3%A9langer/6786696128" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12875378" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_m35aoLKs8xgrOqydRcsVoSVvUJXWkbjv0" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/choi-liszt-live.jpg" alt="A Virtuoso on the Keyboard, Liszt (Live)"><div class="date">2026.02.04</div><h4>A Virtuoso on the Keyboard, Liszt (Live)</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/a-virtuoso-on-the-keyboard-liszt-live/6786691730" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13169548" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kKP8Q5XhskeGZXRdXJinGSW-vamQ4lriA" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/han-beethoven-sonatas.jpg" alt="Beethoven: Selected Piano Sonatas"><div class="date">2026.01.26</div><h4>Beethoven: Selected Piano Sonatas</h4><span data-ko="한규호" data-en="Kyuho Han">한규호</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/beethoven-selected-piano-sonatas/6786680751" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=13162220" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_nqjJn5tbipYDTIZIUvdiHFSuTQpeY3EMA" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/han-clara-robert.jpg" alt="Clara &amp; Robert"><div class="date">2025.11.10</div><h4>Clara &amp; Robert</h4><span data-ko="한규호" data-en="Kyuho Han">한규호</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/clara-robert/6786662622" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12243499" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_m8J8VTmA5UuF0z72OKtOp7YEnzkzIABRM" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/ko-trombone-recital-live.jpg" alt="Trombone Recital Live"><div class="date">2025.11.03</div><h4>Trombone Recital Live</h4><span data-ko="고재현" data-en="Jaehyun Ko">고재현</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/trombone-recital-live/6786622484" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12186934" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kC8iCavMDpfNm9Ccxq-5ddrCHdv1Wbp_4" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/park-moderne-oboenmusik.jpg" alt="Moderne Oboenmusik"><div class="date">2025.09.30</div><h4>Moderne Oboenmusik</h4><span data-ko="박수진 · 김주상" data-en="Sujin Park · Joosang Kim">박수진 · 김주상</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/moderne-oboenmusik/6786744486" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=12113608" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kxcc7ti_j2RHTAR612QDr1OF0DMo_I9FY" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/choi-piano-recital-live.jpg" alt="Piano Recital Live"><div class="date">2025.07.15</div><h4>Piano Recital Live</h4><span data-ko="최은영" data-en="Eunyoung Choi">최은영</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/piano-recital-live/1825810506" target="_blank" rel="noopener">Apple Music</a><a href="https://www.melon.com/album/detail.htm?albumId=11890497" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_mgJ1lVqoP0t34uyWODt_zdrevMUG6hoNU" target="_blank" rel="noopener">YouTube Music</a></div></div>
+<div class="card"><img src="assets/covers-web/lee-mozart-chopin.jpg" alt="Mozart &amp; Chopin"><div class="date">2025.07.10</div><h4>Mozart &amp; Chopin</h4><span data-ko="이태이" data-en="Taelee Lee">이태이</span><div class="badges"><span class="badge hires">Hi-Res Audio</span><span class="badge atmos">Dolby Atmos</span></div><div class="links"><a href="https://music.apple.com/us/album/mozart-chopin-single/1823823059" target="_blank" rel="noopener">Apple Music</a><a href="https://open.spotify.com/album/0oD5NRtTgskv2AuOjjYIxU" target="_blank" rel="noopener">Spotify</a><a href="https://www.melon.com/album/detail.htm?albumId=11879474" target="_blank" rel="noopener">Melon</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_kb4sQZVMGxZkz5PnL5QiarDdBcTIFavHg" target="_blank" rel="noopener">YouTube Music</a></div></div>
   </div>
 </section>
 
@@ -148,15 +206,20 @@
     <p data-ko="판타지아는 아티스트의 무대를 직접 기획합니다. 공연장에서 울린 연주는 실황 음반으로 기록되고, 서울에서 녹음된 음반은 디지털과 피지컬로 전 세계 청중에게 닿습니다." data-en="FANTASIA presents its artists on stage. Performances are preserved as live recordings, and albums made in Seoul reach listeners worldwide, digitally and physically.">판타지아는 아티스트의 무대를 직접 기획합니다. 공연장에서 울린 연주는 실황 음반으로 기록되고, 서울에서 녹음된 음반은 디지털과 피지컬로 전 세계 청중에게 닿습니다.</p>
   </div>
   <div class="news">
-    <div><time>2026.08</time><p data-ko="김주상 &amp; 한규호 듀오 피아노 리사이틀 〈두 명의 피아니스트가 연주하는 모차르트〉" data-en="Joosang Kim &amp; Kyuho Han — Duo Piano Recital: Mozart for Four Hands">김주상 &amp; 한규호 듀오 피아노 리사이틀 〈두 명의 피아니스트가 연주하는 모차르트〉</p></div>
+    <div><time>2027.01.16</time><p data-ko="김주상 렉처콘서트 〈음악의 시인 그리고 비르투오소, 슈만〉" data-en="Joosang Kim Lecture Concert ‘Schumann, Poet and Virtuoso’">김주상 렉처콘서트 〈음악의 시인 그리고 비르투오소, 슈만〉</p></div>
+    <div><time>2026.10.09</time><p data-ko="김주상 &amp; 한규호 듀오 피아노 리사이틀 〈두 명의 피아니스트가 연주하는 모차르트〉" data-en="Joosang Kim &amp; Kyuho Han — Duo Piano Recital: Mozart for Four Hands">김주상 &amp; 한규호 듀오 피아노 리사이틀 〈두 명의 피아니스트가 연주하는 모차르트〉</p></div>
     <div><time>2026.01.15</time><p data-ko="김주상 피아노 리사이틀 〈주상이는 연주가 하고 싶어서〉" data-en="Joosang Kim Piano Recital">김주상 피아노 리사이틀 〈주상이는 연주가 하고 싶어서〉</p></div>
     <div><time>2025.12.06</time><p data-ko="트로스앙상블 초청 연주회" data-en="TROS Ensemble">트로스앙상블 초청 연주회</p></div>
     <div><time>2025.09.28</time><p data-ko="윤주승 색소폰 독주회 〈Mélanger〉" data-en="Juseung Yoon Saxophone Recital ‘Mélanger’">윤주승 색소폰 독주회 〈Mélanger〉</p></div>
+    <div><time>2025.09.26</time><p data-ko="한규호 피아노 독주회" data-en="Kyuho Han Piano Recital">한규호 피아노 독주회</p></div>
     <div><time>2025.09.20</time><p data-ko="고재현 트롬본 독주회" data-en="Jaehyun Ko Trombone Recital">고재현 트롬본 독주회</p></div>
+    <div><time>2025.08.02</time><p data-ko="서주연 트롬본 독주회" data-en="Jooyeon Seo Trombone Recital">서주연 트롬본 독주회</p></div>
+    <div><time>2025.08.02</time><p data-ko="윤혜영 피아노 독주회" data-en="Hyeyoung Yoon Piano Recital">윤혜영 피아노 독주회</p></div>
+    <div><time>2025.07.12</time><p data-ko="이신영 피아노 독주회" data-en="Shinyoung Lee Piano Recital">이신영 피아노 독주회</p></div>
     <div><time>2025.05.30</time><p data-ko="권새롬 콘트라베이스 독주회 〈헌정〉" data-en="Saerom Kwon Double Bass Recital ‘Dedication’">권새롬 콘트라베이스 독주회 〈헌정〉</p></div>
     <div><time>2025.05.13</time><p data-ko="최은영 피아노 리사이틀" data-en="Eunyoung Choi Piano Recital">최은영 피아노 리사이틀</p></div>
     <div><time>2025.04.10</time><p data-ko="김주상 피아노 리사이틀 〈Eternal Melody〉" data-en="Joosang Kim Piano Recital ‘Eternal Melody’">김주상 피아노 리사이틀 〈Eternal Melody〉</p></div>
-    <div><time>2024.09.20</time><p data-ko="김주상 피아노 리사이틀" data-en="Joosang Kim Piano Recital">김주상 피아노 리사이틀</p></div>
+    <div><time>2024.09.20</time><p data-ko="김주상 피아노 리사이틀 〈FANTASIA〉" data-en="Joosang Kim Piano Recital ‘FANTASIA’">김주상 피아노 리사이틀 〈FANTASIA〉</p></div>
     <div><time>2024.09.03</time><p data-ko="김주상 피아노 리사이틀" data-en="Joosang Kim Piano Recital">김주상 피아노 리사이틀</p></div>
   </div>
 </section>
@@ -193,7 +256,7 @@
 
 
 <footer>
-  <div><img src="assets/fantasia-wordmark-trim.png" alt="FANTASIA"><br><span data-ko="아트코리아랩 7층 C, 서울" data-en="Art Korea Lab 7F C, Seoul">아트코리아랩 7층 C, 서울</span></div>
+  <div><img src="assets/fantasia-wordmark-trim.png" alt="FANTASIA"><br><span data-ko="서울특별시 종로구 율곡로 6 트윈트리타워 A동 아트코리아랩 7층 C (03142)" data-en="Arts Korea Lab 7F C, Twin Tree Tower A, 6 Yulgok-ro, Jongno-gu, Seoul 03142, Republic of Korea">서울특별시 종로구 율곡로 6 트윈트리타워 A동 아트코리아랩 7층 C (03142)</span></div>
   <div><a href="https://www.instagram.com/fantasia_label/" target="_blank" rel="noopener">Instagram · @fantasia_label</a><br><a href="mailto:aofantasiaofficial@gmail.com">aofantasiaofficial@gmail.com</a><br>© 2026 FANTASIA</div>
 </footer>
 
