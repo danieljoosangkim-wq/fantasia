@@ -56,6 +56,11 @@
   .spatial{text-align:center;padding:100px 56px}
   .spatial h3{font-size:40px;font-weight:400;line-height:1.4}
   .spatial p{color:var(--gray);margin-top:24px;line-height:1.9}
+  .spatial-viz{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+  .spatial-viz figure{width:min(340px,80vw)}
+  .spatial-viz svg{width:100%;height:auto}
+  .spatial-viz figcaption{margin-top:18px;color:var(--cream);font-size:15px;letter-spacing:.04em}
+  .spatial-legend{font-size:13px;letter-spacing:.08em}
   .about{max-width:820px}
   .about h3{font-size:36px;font-weight:400;line-height:1.4;margin-bottom:28px}
   .about p{color:var(--gray);line-height:2;font-size:17px;margin-bottom:20px}
@@ -76,7 +81,6 @@
     <a href="#recordings" data-ko="음반" data-en="Recordings">음반</a>
     <a href="#concerts" data-ko="공연" data-en="Concerts">공연</a>
     <a href="#spatial" data-ko="공간음향" data-en="Spatial Audio">공간음향</a>
-    <a href="#news" data-ko="소식" data-en="News">소식</a>
     <a href="#about" data-ko="소개" data-en="About">소개</a>
     <a href="#partners" data-ko="협업" data-en="Partners">협업</a>
     <span class="lang"><button id="btn-ko" class="active" onclick="setLang('ko')">한글</button> | <button id="btn-en" onclick="setLang('en')">EN</button></span>
@@ -156,6 +160,11 @@
   <h2 data-ko="공간음향" data-en="Spatial Audio">공간음향</h2>
   <h3 class="serif" data-ko="하나의 연주, 두 가지 공간. 모든 음원을 공간음향과 스테레오로 동시에 제작하고 발매합니다." data-en="One performance, two spaces. Every recording is produced and released in spatial audio and stereo at the same time.">하나의 연주, 두 가지 공간. 모든 음원을 공간음향과 스테레오로 동시에 제작하고 발매합니다.</h3>
   <p data-ko="공연장의 울림을 집으로. 판타지아의 모든 레코딩은 처음부터 두 개의 공간을 위해 만들어집니다." data-en="The resonance of the hall, brought home. Every FANTASIA recording is made for two spaces from the very beginning.">공연장의 울림을 집으로. 판타지아의 모든 레코딩은 처음부터 두 개의 공간을 위해 만들어집니다.</p>
+<div class="spatial-viz">
+<figure><svg viewBox="0 0 320 320" role="img" aria-label="Stereo"><circle cx="160" cy="160" r="120" fill="none" stroke="#2c2a26"/><circle cx="160" cy="160" r="82" fill="none" stroke="#2c2a26" stroke-dasharray="3 6"/><circle cx="90" cy="70" r="7" fill="#c9a86a" stroke="none"/><circle cx="230" cy="70" r="7" fill="#c9a86a" stroke="none"/><circle cx="160" cy="160" r="8" fill="#ece5d8"/></svg><figcaption data-ko="스테레오 — 전방 2채널" data-en="Stereo — two front channels">스테레오 — 전방 2채널</figcaption></figure>
+<figure><svg viewBox="0 0 320 320" role="img" aria-label="Spatial audio"><circle cx="160" cy="160" r="120" fill="none" stroke="#c9a86a" opacity=".45"/><circle cx="160" cy="160" r="92" fill="none" stroke="#2c2a26"/><circle cx="160" cy="160" r="62" fill="none" stroke="#2c2a26" stroke-dasharray="3 6"/><circle cx="280" cy="160" r="7" fill="#c9a86a" stroke="none"/><circle cx="244" cy="244" r="7" fill="#c9a86a" stroke="none"/><circle cx="160" cy="280" r="7" fill="#c9a86a" stroke="none"/><circle cx="76" cy="244" r="7" fill="#c9a86a" stroke="none"/><circle cx="40" cy="160" r="7" fill="#c9a86a" stroke="none"/><circle cx="76" cy="76" r="7" fill="#c9a86a" stroke="none"/><circle cx="160" cy="40" r="7" fill="#c9a86a" stroke="none"/><circle cx="244" cy="76" r="7" fill="#c9a86a" stroke="none"/><circle cx="203" cy="203" r="6" fill="none" stroke="#c9a86a"/><circle cx="117" cy="203" r="6" fill="none" stroke="#c9a86a"/><circle cx="117" cy="117" r="6" fill="none" stroke="#c9a86a"/><circle cx="203" cy="117" r="6" fill="none" stroke="#c9a86a"/><circle cx="160" cy="160" r="8" fill="#ece5d8"/></svg><figcaption data-ko="공간음향 — 서라운드 + 높이 채널" data-en="Spatial audio — surround + height channels">공간음향 — 서라운드 + 높이 채널</figcaption></figure>
+</div>
+<p class="spatial-legend" data-ko="● 스피커 &nbsp;○ 높이 채널 &nbsp;● 청취자" data-en="● Speaker &nbsp;○ Height channel &nbsp;● Listener">● 스피커 &nbsp;○ 높이 채널 &nbsp;● 청취자</p>
 </section>
 
 <section id="about">
@@ -177,18 +186,10 @@
   </div>
 </section>
 
-<section id="news">
-  <h2 data-ko="소식" data-en="News">소식</h2>
-  <div class="news">
-    <div><time>2026.12</time><p data-ko="새 음반 발매 소식" data-en="New release announcement">새 음반 발매 소식</p></div>
-    <div><time>2027</time><p data-ko="전문연주자 콘서트 시리즈 — 아트스페이스 흥학관" data-en="Concert series — Art Space Heunghakgwan">전문연주자 콘서트 시리즈 — 아트스페이스 흥학관</p></div>
-    <div><time>2027</time><p data-ko="일본 피지컬 음반 발매 예정" data-en="Physical album release in Japan">일본 피지컬 음반 발매 예정</p></div>
-  </div>
-</section>
 
 <footer>
   <div><img src="assets/fantasia-wordmark-trim.png" alt="FANTASIA"><br><span data-ko="아트코리아랩 7층 C, 서울" data-en="Art Korea Lab 7F C, Seoul">아트코리아랩 7층 C, 서울</span></div>
-  <div><a href="mailto:aofantasiaofficial@gmail.com">aofantasiaofficial@gmail.com</a><br>© 2026 FANTASIA</div>
+  <div><a href="https://www.instagram.com/fantasia_label/" target="_blank" rel="noopener">Instagram · @fantasia_label</a><br><a href="mailto:aofantasiaofficial@gmail.com">aofantasiaofficial@gmail.com</a><br>© 2026 FANTASIA</div>
 </footer>
 
 <script>
@@ -197,7 +198,14 @@ function setLang(lang){
   document.querySelectorAll('[data-ko]').forEach(function(el){ el.textContent = el.dataset[lang]; });
   document.getElementById('btn-ko').classList.toggle('active', lang==='ko');
   document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  try{ localStorage.setItem('fantasia-lang', lang); }catch(e){}
 }
+(function(){
+  var saved=null;
+  try{ saved=localStorage.getItem('fantasia-lang'); }catch(e){}
+  var lang = saved || ((navigator.language||'ko').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en');
+  if(lang==='en') setLang('en');
+})();
 </script>
 </body>
 </html>
